@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "BOC 欧元历史牌价采集",
+  "short_name": "BOC EUR",
+  "version": "0.1.0",
+  "description": "在中国银行外汇牌价查询页自动逐日选择欧元，人工完成验证码后抓取每天发布时间最晚的一条牌价，并导出 CSV/Excel。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.boc.cn/sourcedb/whpjSearch/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "打开中国银行外汇牌价查询页",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.boc.cn/sourcedb/whpjSearch/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.boc.cn/sourcedb/whpjSearch/*"],
+      "js": ["logic.js", "exporters.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
